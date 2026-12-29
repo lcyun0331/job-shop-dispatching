@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Shop 디스패칭 규칙 비교</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Job Shop 디스패칭 규칙 비교</h1>
+
+    <form class="controls" id="controls">
+      <label class="field">
+        <span>문제</span>
+        <select id="problem" autocomplete="off"></select>
+      </label>
+      <fieldset class="field">
+        <legend>규칙</legend>
+        <div class="rules" id="rules"></div>
+      </fieldset>
+    </form>
+    <p class="hint" id="rule-hint"></p>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <div id="results" hidden>
+      <section aria-labelledby="chart-title">
+        <h2 id="chart-title"></h2>
+        <p class="summary" id="summary" aria-live="polite"></p>
+        <div class="legend">
+          <span><i class="swatch"></i>납기를 지킨 작업</span>
+          <span><i class="swatch late"></i>납기에 늦은 작업 (아래에 흰 줄)</span>
+          <span><i class="optimum-key"></i>최적 makespan</span>
+        </div>
+        <div class="chart" id="chart"></div>
+        <p class="hint">막대에 마우스를 올리면 같은 작업의 공정이 모두 강조돼요.</p>
+        <details>
+          <summary>스케줄을 표로 보기</summary>
+          <div class="scroll" id="schedule-table"></div>
+        </details>
+      </section>
+
+      <section aria-labelledby="compare-title">
+        <h2 id="compare-title">규칙 비교</h2>
+        <div class="scroll" id="compare"></div>
+        <p class="hint">모든 값은 작을수록 좋아요. 납기는 원래 문제에 없어서 무작위로 만든 값이에요.</p>
+      </section>
+    </div>
+  </main>
+  <div class="tooltip" id="tooltip" hidden></div>
+  <script type="module" src="src/ui.js"></script>
+</body>
+</html>
